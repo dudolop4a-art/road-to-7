@@ -1,0 +1,40 @@
+ROAD TO 7.0 – BẢN APP RIÊNG (không cần Claude, chạy offline)
+============================================================
+
+Bản này cài được lên điện thoại và máy tính như một app thật (có biểu tượng riêng,
+mở trong cửa sổ riêng, chạy không cần mạng sau lần mở đầu). Để cài được trên điện thoại,
+app cần nằm trên một địa chỉ web https. Làm 1 lần duy nhất, miễn phí:
+
+BƯỚC 1 – ĐƯA APP LÊN MẠNG (GitHub Pages, miễn phí)
+1. Vào github.com, tạo tài khoản (Sign up).
+2. Bấm dấu + góc trên → New repository. Tên: road-to-7 . Chọn Public. Bấm Create repository.
+3. Bấm dòng "uploading an existing file". Mở thư mục Road-to-7.0-app đã giải nén,
+   chọn TẤT CẢ file và thư mục icons (Ctrl + A), kéo thả vào trang. Đợi tải xong → Commit changes.
+4. Vào Settings → Pages. Mục Branch chọn "main" và "/ (root)" → Save.
+5. Đợi 1–2 phút, tải lại trang Settings → Pages sẽ hiện địa chỉ dạng:
+   https://TEN-TAI-KHOAN.github.io/road-to-7/
+   Đây là địa chỉ app của bạn. Lưu lại.
+
+BƯỚC 2 – CÀI APP
+• Máy tính (Chrome/Edge): mở địa chỉ trên → bấm nút "📲 Cài app" góc dưới trái
+  (hoặc biểu tượng cài đặt ở cuối thanh địa chỉ) → Cài đặt. App có biểu tượng ở Start/Desktop.
+• Android (Chrome): mở địa chỉ → bấm "📲 Cài app" (hoặc ⋮ → Cài đặt ứng dụng / Thêm vào màn hình chính).
+• iPhone (bắt buộc dùng Safari): mở địa chỉ → nút Chia sẻ → "Thêm vào MH chính" → Thêm.
+Mở app 1 lần khi có mạng là app tự lưu toàn bộ vào máy; sau đó dùng được cả khi không có mạng.
+
+CHUYỂN TIẾN ĐỘ VÀO APP
+• Trong app cũ (trên Claude hoặc bản offline): trang Hôm nay → ⬇ Tải file sao lưu.
+• Trong app mới: trang Hôm nay → ⬆ Khôi phục từ file → chọn file vừa tải.
+• Điện thoại và máy tính lưu tiến độ RIÊNG. Muốn đồng bộ thì làm như trên (mỗi tuần 1 lần là đủ).
+
+LƯU Ý
+• Địa chỉ GitHub Pages là công khai: ai có link đều mở được app, nhưng TIẾN ĐỘ CỦA BẠN chỉ nằm
+  trong máy bạn, không ai xem được.
+• Các nút ✦ AI không có trong bản này (tự ẩn). Thay bằng: máy chấm Writing/Speaking offline,
+  soát lỗi nhật ký, câu trả lời mẫu, tự chấm theo bảng.
+• Khi có bản cập nhật mới: vào repository trên GitHub → Add file → Upload files → kéo thả các file mới
+  (ghi đè) → Commit. Mở app khi có mạng, đóng và mở lại 1 lần là nhận bản mới.
+• Đừng xóa dữ liệu trang web của địa chỉ app trong trình duyệt, sẽ mất tiến độ. Tải file sao lưu mỗi tuần.
+
+CÁCH KHÁC (không cần GitHub): chỉ dùng trên máy tính
+• Giải nén, mở file index.html bằng Chrome/Edge. Chạy offline được, nhưng không "cài" lên điện thoại được.
