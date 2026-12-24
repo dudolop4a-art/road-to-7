@@ -61,6 +61,7 @@ aside{background:var(--panel);border-right:1px solid var(--line);padding:16px 8p
 .side-stats b{display:block;font-size:20px;line-height:1;color:var(--blue)}
 .side-stats span{font-size:11px;color:var(--mut)}
 main{padding:clamp(16px,3vw,32px);max-width:1180px;width:100%}
+@media(min-width:1500px){main{max-width:1640px;margin:0 auto}.today{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
 section[data-v]{display:none}section[data-v].on{display:block}
 .lead{margin:0 0 20px;color:var(--mut);max-width:68ch}
 @media(max-width:900px){
@@ -902,6 +903,8 @@ table{border-collapse:collapse;margin-top:10px;font-size:15px}td,th{border:1px s
 .spm{background:light-dark(#fffaf0,#2b2a22);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-top:6px;font-size:16px;line-height:1.65;font-weight:400}.spm p{margin:0 0 6px}
 b.spk{color:light-dark(#1d5c3f,#9fd8b5);background:light-dark(#e8f4ec,#1f3328);border-radius:4px;padding:0}
 .spmtip{margin-top:10px;font-size:15px;font-weight:400}.spmtip label{font-weight:600}
+#sdBox{display:grid;gap:16px}.sdw{font-size:22px;font-weight:700;margin:6px 0 2px}.sderr{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line);font-size:15px}
+a.btn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);text-decoration:none;color:inherit;font-weight:600}
 .kex{margin:6px 0 0;font-size:13.5px;background:#fff8e6;border-radius:8px;padding:6px 10px;line-height:1.5}.kmodel{margin-top:10px}.kmodel summary{cursor:pointer;font-weight:700}.kmodel h4{margin:14px 0 4px;color:var(--blue)}
 .tplc summary{cursor:pointer}.tplp h4{margin:12px 0 2px;font-size:14px;color:var(--blue)}.tpe{margin:2px 0;line-height:1.6;font-size:15px}.tph{background:#fff1c9;color:#7a5200;border-radius:4px;padding:0 3px}
 .t1w{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:10px 0;overflow-x:auto}.t1c{width:100%;min-width:420px;height:auto;display:block}
@@ -4616,12 +4619,46 @@ document.addEventListener('click', e => { if (e.target.closest('#rxTalk')) retur
 document.addEventListener('change', e => { if (e.target.id === 'rxModel') store.set('rxModel', e.target.checked); });
 new MutationObserver(() => { const a = $('rxAuto'); if (a && !$('rxModel')) a.closest('label').insertAdjacentHTML('afterend', `<label class="note"><input type="checkbox" id="rxModel"${store.get('rxModel', true) ? ' checked' : ''}> Đọc câu trả lời mẫu trước</label>`); }).observe(document.body, { childList: true, subtree: true });
 
+/* ================= Cột phải trang Hôm nay: học nhanh 1–2 phút ================= */
+function sdSeed() { const k = todayKey(); let h = 0; for (const c of k) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h; }
+function sideDraw() { const side = document.querySelector('section[data-v="hom-nay"] .today .side'); if (!side) return; let box = $('sdBox'); if (!box) { side.insertAdjacentHTML('beforeend', '<div id="sdBox"></div>'); box = $('sdBox'); }
+  const seed = sdSeed(), C = window.CORE_FULL || [], w = C.length ? C[200 + seed % Math.min(2800, C.length - 200)] : null;
+  const due = typeof srsDue === 'function' ? srsDue().length : 0, errs = store.get('errs', []), er = errs.length ? errs[seed % errs.length] : null;
+  const qs = [...(window.P1 || [])].flatMap(g => g[1].map(q => [g[0], q])).filter(x => spmGet(x[1])), sq = qs.length ? qs[seed % qs.length] : null;
+  const D = store.get('diary', {}), dy = D[todayKey()] && D[todayKey()].t && D[todayKey()].t.trim();
+  box.innerHTML = (w ? `<div class="card sdc"><div class="row" style="justify-content:space-between"><h3 style="margin:0">📌 Từ của ngày</h3><button data-sdsay="${esc(w[0])}" class="mini">🔊</button></div>
+    <div class="sdw">${esc(w[0])} <span class="note">${esc(w[1] || '')}</span> ${w[2] ? `<span class="posv">${esc(posVi(w[2]))}</span>` : ''}</div><div>${esc(w[3] || '')}</div>${w[4] ? `<div class="note" style="margin-top:4px">“${esc(w[4])}” <button data-sdsay="${esc(w[4])}" class="mini">🔊</button></div>` : ''}<p class="note" style="margin:6px 0 0">Đặt 1 câu của bạn với từ này (nói to hoặc ghi vào nhật ký).</p></div>` : '') +
+  `<div class="card sdc"><h3 style="margin:0 0 6px">🔁 Ôn nhanh</h3><div class="row" style="justify-content:space-between;align-items:center"><span>${due ? `<b>${due}</b> thẻ từ đến hạn ôn` : 'Không có thẻ nào đến hạn 👍'}</span>${due ? '<button class="p" id="sdSrs">Ôn ngay</button>' : ''}</div>
+    ${er ? `<div class="sderr"><span class="note">Lỗi cần nhớ (Sổ lỗi sai):</span><div>${esc(String(er.q || '').slice(0, 90))}</div><div><span style="color:#c0392b;text-decoration:line-through">${esc(String(er.your || '').slice(0, 40))}</span> → <b style="color:#2e8b57">${esc(String(er.ans || '').slice(0, 60))}</b></div></div>` : ''}</div>` +
+  (sq ? `<div class="card sdc"><h3 style="margin:0 0 6px">🗣 Câu Speaking của ngày</h3><div><b>${esc(sq[1])}</b> <button data-sdsay="${esc(sq[1])}" class="mini">🔊</button></div><details style="margin-top:6px"><summary class="note" style="cursor:pointer">📖 Xem câu trả lời mẫu</summary><div class="spm">${spmHtml(spmGet(sq[1]))}</div></details><p class="note" style="margin:6px 0 0">Nói to câu trả lời của bạn trong 20 giây, rồi mới mở mẫu ra so.</p></div>` : '') +
+  `<div class="card sdc"><div class="row" style="justify-content:space-between;align-items:center"><h3 style="margin:0">📔 Nhật ký hôm nay</h3><span class="note">🔥 ${typeof dyStreak === 'function' ? dyStreak() : 0} ngày</span></div><p class="note" style="margin:6px 0 8px">${dy ? 'Đã viết ✓ Đọc lại và sửa lỗi nếu có.' : 'Chưa viết. 4–6 câu về hôm nay của bạn.'}</p><a class="btn" href="#viet-cau" style="display:inline-block">${dy ? 'Mở nhật ký' : '✍️ Viết ngay'}</a></div>`; }
+document.addEventListener('click', e => { const s = e.target.closest('[data-sdsay]'); if (s) return say(s.dataset.sdsay, .9); if (e.target.closest('#sdSrs')) srsOpen(); });
+const drawToday1 = drawToday; drawToday = function () { const r = drawToday1.apply(this, arguments); try { sideDraw(); } catch (er) {} return r; };
+addEventListener('hashchange', () => { if (location.hash === '' || location.hash === '#hom-nay') setTimeout(sideDraw, 50); });
+sideDraw();
+
 /*PRO-END*/
 }
 </script>
 <script>
 /* Cài app (PWA) */
-if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) navigator.serviceWorker.register('sw.js').catch(() => {});
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) (function () {
+  let shown = false, reloading = false;
+  function bar(reg) { if (shown || !reg.waiting || !navigator.serviceWorker.controller) return; shown = true; const d = document.createElement('div'); d.id = 'updBar';
+    d.style.cssText = 'position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:10000;background:#1d5c3f;color:#fff;padding:10px 12px 10px 16px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;gap:12px;align-items:center;font-weight:600;max-width:92vw';
+    d.innerHTML = '<span>🔄 Có bản cập nhật mới</span><button style="background:#f0b43c;color:#222;border:0;border-radius:10px;padding:8px 14px;font-weight:800;cursor:pointer">Cập nhật</button><button title="Để sau" style="background:transparent;color:#fff;border:0;font-size:18px;cursor:pointer">✕</button>';
+    d.children[1].onclick = () => { d.children[1].textContent = 'Đang cập nhật…'; reg.waiting.postMessage('skip'); };
+    d.children[2].onclick = () => d.remove(); document.body.appendChild(d); }
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (reloading) return; reloading = true; location.reload(); });
+  navigator.serviceWorker.register('sw.js').then(reg => {
+    bar(reg);
+    reg.addEventListener('updatefound', () => { const w = reg.installing; if (w) w.addEventListener('statechange', () => { if (w.state === 'installed') bar(reg); }); });
+    const check = () => reg.update().catch(() => {}); check(); setInterval(check, 30 * 60 * 1000);
+    addEventListener('focus', check);
+    window.checkUpdate = async () => { await reg.update().catch(() => {}); setTimeout(() => { if (!reg.waiting && !reg.installing) alert('Bạn đang dùng bản mới nhất ✓'); }, 2500); };
+  }).catch(() => {});
+  addEventListener('load', () => { const bk = document.querySelector('.bk'); if (bk && !document.getElementById('updChk')) { const b = document.createElement('button'); b.id = 'updChk'; b.textContent = '🔄 Kiểm tra cập nhật'; b.onclick = () => window.checkUpdate ? window.checkUpdate() : alert('Mở app khi có mạng để kiểm tra.'); bk.appendChild(b); } });
+})();
 (function () { let dp = null; const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
   function btn(label, fn) { if (standalone || document.getElementById('pwaBtn')) return; const b = document.createElement('button'); b.id = 'pwaBtn'; b.textContent = label; b.style.cssText = 'position:fixed;left:12px;bottom:12px;z-index:9999;padding:10px 14px;border-radius:12px;border:0;background:#1d5c3f;color:#fff;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.2);cursor:pointer'; b.onclick = fn; document.body.appendChild(b); }
   addEventListener('beforeinstallprompt', e => { e.preventDefault(); dp = e; btn('📲 Cài app', async () => { dp.prompt(); await dp.userChoice; dp = null; const b = document.getElementById('pwaBtn'); if (b) b.remove(); }); });
