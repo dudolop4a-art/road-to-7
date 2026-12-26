@@ -1,5 +1,5 @@
 /* Service worker: lưu toàn bộ app vào máy để chạy offline, cập nhật khi người dùng bấm "Cập nhật". */
-const CACHE = 'road70-8322f771';
+const CACHE = 'road70-5b37fff4';
 const FILES = ["./", "awl_a.js", "awl_b.js", "colloc.js", "core.js", "core2.js", "data.js", "dict_ext.js", "explain.js", "games.js", "gloss.js", "grammar.js", "howto.js", "icons/apple-touch-icon.png", "icons/icon-192.png", "icons/icon-512.png", "icons/icon-maskable.png", "idioms.js", "index.html", "lbank.js", "lbank2.js", "mock1.js", "mock2.js", "mock3.js", "mock4.js", "mock5.js", "mock_models.js", "ngsl.js", "phrases.js", "plan.js", "plan.json", "quotes.js", "rbank_a.js", "rbank_b.js", "rbank_c.js", "reflex.js", "sentence.js", "skills_lr.js", "skills_ws.js", "spk1.js", "spk2.js", "spk3.js", "templates.js", "tests.js", "theory.js", "theory2a.js", "theory2b.js", "theory2c.js", "vocab.js", "vocab2a.js", "vocab2b.js", "writeguide.js", "wsbank.js", "manifest.webmanifest", "ghsync.js"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => Promise.all(FILES.map(f => fetch(new Request(f, { cache: 'reload' })).then(r => { if (r.ok) return c.put(f, r); })))) ); });
 self.addEventListener('message', e => { if (e.data === 'skip') self.skipWaiting(); });
